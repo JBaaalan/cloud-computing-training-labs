@@ -14,11 +14,10 @@ What it does in one sentence: ____________________________________________
 
 | # | Question | Our choice | Why |
 |---|---|---|---|
-| 1 | How do we name samples? | | |
-| 2 | How much memory and time for the function? | | |
-| 3 | What do we record per sample? | | |
-| 4 | What happens when a sample fails? (retry, skip or flag) | | |
-
+| 1 | How do we name samples? | S-YYYYMMDD-NNN, e.g. S-20261209-001 | Unique, sorts by date, and you can tell when a sample came in just from its name |
+| 2 | How much memory and time for the function? | 256 MB, 30 s timeout | The analysis is small; 256 MB is cheap but faster than the 128 MB minimum, and 30 s is plenty without letting a stuck run cost money |
+| 3 | What do we record per sample? | sample_id, status (PENDING / DONE / FLAGGED), result, start and end time, error message | Enough to know where each sample is, what it gave, and why it failed if it did, without storing more than we need |
+| 4 | What happens when a sample fails? (retry, skip or flag) | Flag: mark it FLAGGED, save the error, and continue with the next sample | A failure usually means bad data, so a retry would just fail again; skipping would hide it; flagging keeps it visible for someone to check |
 ## 3. What it costs
 
 | | Value |
